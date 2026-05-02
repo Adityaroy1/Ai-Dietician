@@ -10,15 +10,15 @@ const SUGGESTED = [
 
 export default function AiChat({ userProfile }) {
   const [messages, setMessages] = useState([
-    { role: 'ai', text: `Hi ${userProfile?.name || 'there'}! 👋 I'm your AI Dietician powered by Gemini. Ask me anything about your nutrition plan, meal ideas, or health goals!` }
+    { role: 'ai', text: `Hi ${userProfile?.name || 'there'}! 👋 I'm your New Dietician powered by AI. Ask me anything about your nutrition plan, meal ideas, or health goals!` }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  // useEffect(() => {
+  //   bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  // }, [messages]);
 
   const sendMessage = async (text) => {
     const msg = text || input.trim();
@@ -47,7 +47,7 @@ export default function AiChat({ userProfile }) {
       <div className="ai-chat-header">
         <i className="fas fa-robot" style={{ color: 'var(--primary)', fontSize: '1.3rem' }}></i>
         <h3>Ask Your AI Dietician</h3>
-        <span className="ai-badge">Gemini AI</span>
+        <span className="ai-badge">🤖AI</span>
       </div>
 
       {/* Suggested Prompts */}
@@ -71,7 +71,7 @@ export default function AiChat({ userProfile }) {
         ))}
         {loading && (
           <div className="chat-bubble ai loading">
-            ✦ Gemini is thinking…
+            ✦ Deititian is thinking…
           </div>
         )}
         <div ref={bottomRef} />
@@ -92,12 +92,12 @@ export default function AiChat({ userProfile }) {
         </button>
       </div>
 
-      <p className="api-key-notice">
+      {/* <p className="api-key-notice">
         Powered by Google Gemini API &mdash;{' '}
         <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">
           Get your free key
         </a>
-      </p>
+      </p> */}
     </div>
   );
 }
